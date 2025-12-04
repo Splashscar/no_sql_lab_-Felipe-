@@ -1,0 +1,52 @@
+use academico
+db.createCollection("estudiantes")
+db.createCollection("cursos")
+db.createCollection("matriculas")
+db.estudiantes.insertOne({
+  _id: "S1001",
+  nombre: "Felipe Mendieta",
+  edad: 21,
+  contacto: { email: "felipe@example.com", telefono: "3000000000" },
+  matriculas: [
+    { curso_id: "C101", nota: 4.5, semestre: "2025-1" }
+  ]
+})
+db.estudiantes.insertOne({
+  _id: "S1002",
+  nombre: "Ayla",
+  edad: 20,
+  contacto: { email: "ayla@example.com" },
+  matriculas: []
+})
+db.cursos.insertMany([
+  {
+    _id: "C101",
+    nombre: "Algoritmos",
+    creditos: 4,
+    docente: { nombre: "Dra. Luna", email: "luna@uni.edu" }
+  },
+  {
+    _id: "C102",
+    nombre: "Bases de Datos",
+    creditos: 3,
+    docente: { nombre: "Profe Orion", email: "orion@uni.edu" }
+  }
+])
+db.matriculas.insertOne({
+  _id: "M5001",
+  estudiante_id: "S1001",
+  curso_id: "C101",
+  fecha: "2025-08-10",
+  nota: 4.5,
+  estado: "finalizado"
+})
+db.estudiantes.find({ "matriculas.curso_id": "C101" })
+db.estudiantes.updateOne(
+  { _id: "S1001" },
+  { $set: { "contacto.email": "felipe.nuevo@mail.com" } }
+)
+db.estudiantes.updateOne(
+  { _id: "S1001" },
+  { $push: { matriculas: { curso_id: "C102", nota: null, semestre: "2025-2" } } }
+)
+db.estudiantes.deleteOne({ _id: "S1002" })
