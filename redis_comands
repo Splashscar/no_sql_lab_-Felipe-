@@ -1,0 +1,10 @@
+SET session:S1001 "token-abc-123"
+EXPIRE session:S1001 3600
+HSET perfil:S1001 nombre "Felipe" email "felipe@example.com" nivel "pregrado"
+HGETALL perfil:S1001
+LPUSH cola_matriculas '{"estudiante_id":"S1003","curso_id":"C101"}'
+LPUSH cola_matriculas '{"estudiante_id":"S1002","curso_id":"C102"}'
+LRANGE cola_matriculas 0 -1
+ZADD ranking_promedio 4500 "S1001"
+ZADD ranking_promedio 3700 "S1002"
+ZREVRANGE ranking_promedio 0 -1 WITHSCORES
